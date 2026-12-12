@@ -1,1 +1,183 @@
 
+<!doctype html>
+<html lang="hi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10120f" />
+  <title>LocalLift � Localhost, bina same Wi-Fi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="LocalLift home">
+      <span class="brand-mark"><i></i><i></i></span>
+      <span>LocalLift</span>
+    </a>
+    <nav>
+      <a href="#how">Kaise kaam karta hai</a>
+      <a href="#safety">Safety</a>
+      <span class="pill"><span class="dot"></span> Browser demo</span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span>?</span> SAME WI-FI KI ZAROORAT NAHI</div>
+      <h1>Localhost ko phone par<br><em>kahin se bhi</em> kholo.</h1>
+      <p class="hero-copy">Computer ka local project ek secure temporary link se share karo. Phone hotspot, alag Wi-Fi
+        ya mobile data � sab par chalega.</p>
+      <div class="hero-actions">
+        <a class="primary" href="#setup">Link banana shuru karein <span>?</span></a>
+        <a class="text-link" href="#how">Pehle samjhein <span>?</span></a>
+      </div>
+      <div class="signal-visual" aria-hidden="true">
+        <div class="device laptop"><span class="screen"><b>&lt;/&gt;</b></span><span class="base"></span><small>Your
+            computer</small></div>
+        <div class="route route-one"><i></i><i></i><i></i><span>encrypted tunnel</span></div>
+        <div class="cloud"><span>?</span><b>Relay</b></div>
+        <div class="route route-two"><i></i><i></i><i></i></div>
+        <div class="device phone"><span class="phone-screen"><b>LL</b><i></i><i></i></span><small>Any phone</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="setup" id="setup">
+      <div class="section-head">
+        <div><span class="kicker">QUICK SETUP</span>
+          <h2>Apna launch command banao</h2>
+        </div>
+        <p>Install sirf pehli baar. Uske baad ek command aur aapka secure link ready.</p>
+      </div>
+
+      <div class="builder">
+        <div class="form-side">
+          <div class="step-label"><span>01</span> Computer select karein</div>
+          <div class="segmented" id="osPicker">
+            <button class="active" data-os="windows"><span class="os-icon">?</span> Windows</button>
+            <button data-os="mac"><span class="os-icon">?</span> macOS</button>
+            <button data-os="linux"><span class="os-icon">?</span> Linux</button>
+          </div>
+
+          <div class="step-label"><span>02</span> Localhost port</div>
+          <label class="port-field">
+            <span>http://localhost:</span>
+            <input id="port" type="number" inputmode="numeric" min="1" max="65535" value="3000"
+              aria-label="Localhost port" />
+          </label>
+          <div class="presets">
+            <span>Common:</span>
+            <button data-port="3000" class="selected">3000</button>
+            <button data-port="5173">5173</button>
+            <button data-port="8080">8080</button>
+            <button data-port="8000">8000</button>
+          </div>
+
+          <div class="step-label"><span>03</span> Access mode</div>
+          <div class="mode-grid">
+            <button class="mode-card active" data-mode="public">
+              <span class="radio"></span>
+              <div><b>Quick share</b><small>Random link, testing ke liye</small></div>
+              <span class="tag">FASTEST</span>
+            </button>
+            <button class="mode-card" data-mode="private">
+              <span class="radio"></span>
+              <div><b>PIN protected</b><small>Phone par PIN maangega</small></div>
+              <span class="lock">?</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="command-side">
+          <div class="terminal-top">
+            <div class="lights"><i></i><i></i><i></i></div>
+            <span>Terminal</span>
+            <span class="ready"><i></i> READY</span>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-section">
+              <div class="command-title"><span>1</span> Cloudflare Tunnel install karein <small>(one time)</small></div>
+              <div class="codebox"><code id="installCommand">winget install --id Cloudflare.cloudflared</code><button
+                  class="copy" data-copy="installCommand" aria-label="Copy install command">?</button></div>
+            </div>
+            <div class="terminal-section">
+              <div class="command-title"><span>2</span> Project chala kar ye command paste karein</div>
+              <div class="codebox accent"><code
+                  id="runCommand">cloudflared tunnel --url http://localhost:3000</code><button class="copy"
+                  data-copy="runCommand" aria-label="Copy run command">?</button></div>
+            </div>
+            <button class="simulate" id="simulateBtn"><span>?</span> Maine command chala di</button>
+            <div class="result" id="result" aria-live="polite">
+              <div class="scanline"></div>
+              <div class="result-head"><span class="spinner"></span><b id="resultTitle">Tunnel ka wait ho raha hai�</b>
+              </div>
+              <p id="resultText">Command chalane ke baad terminal mein <strong>trycloudflare.com</strong> link milega.
+              </p>
+              <div class="share-link hidden" id="shareLink"><span
+                  id="generatedUrl">https://mint-river-42.trycloudflare.com</span><button data-copy="generatedUrl">Copy
+                  link</button></div>
+            </div>
+          </div>
+          <div class="terminal-foot">LocalLift aapki files upload nahi karta � traffic seedha encrypted tunnel se jata
+            hai.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="explain" id="how">
+      <div class="section-head compact">
+        <div><span class="kicker">THE IDEA</span>
+          <h2>Same Wi-Fi ka problem kyun khatam hota hai?</h2>
+        </div>
+      </div>
+      <div class="explain-grid">
+        <article><span class="num">01</span>
+          <div class="line-icon">�</div>
+          <h3>Local app wahi rehta hai</h3>
+          <p>Aapka code computer par <code>localhost</code> mein hi run karta hai. Koi project upload nahi hota.</p>
+        </article>
+        <article><span class="num">02</span>
+          <div class="line-icon">?</div>
+          <h3>Outbound tunnel banta hai</h3>
+          <p>Computer khud secure relay se connect hota hai, isliye router setting ya port forwarding nahi chahiye.</p>
+        </article>
+        <article><span class="num">03</span>
+          <div class="line-icon">?</div>
+          <h3>Phone ko public URL milta hai</h3>
+          <p>Mobile data ho ya doosra Wi-Fi, browser HTTPS link khol kar aapke localhost tak pahunchta hai.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="safety" id="safety">
+      <div class="safety-copy">
+        <span class="kicker">GOOD TO KNOW</span>
+        <h2>Testing ke liye perfect.<br>Production ke liye nahi.</h2>
+      </div>
+      <div class="rules">
+        <div><span>?</span>
+          <p><b>Use karein:</b> phone testing, client preview, responsive check.</p>
+        </div>
+        <div><span>!</span>
+          <p><b>Share na karein:</b> database admin, secrets ya private dashboards.</p>
+        </div>
+        <div><span>�</span>
+          <p><b>Band karna ho:</b> terminal mein <kbd>Ctrl</kbd> + <kbd>C</kbd>. Link turant dead.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand"><span class="brand-mark"><i></i><i></i></span><span>LocalLift</span></div>
+    <p>Ek chhota helper � localhost ko network se azaad karne ke liye.</p><span>Built for local developers</span>
+  </footer>
+
+  <div class="toast" id="toast"><span>?</span> Copy ho gaya</div>
+  <script src="script.js"></script>
+</body>
+
+</html>
